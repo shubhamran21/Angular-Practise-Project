@@ -1,0 +1,50 @@
+<h1>App</h1>
+
+<button (click)="getProductData()">get Product Data</button>
+@for(products of productData; track products){
+<h2>{{ products.name }}, {{ products.brand }}, {{ products.price }}</h2>
+}
+<br /><br />
+
+<button (click)="getProductList()">Product API</button>
+<table border="2" class="table table-striped table-hover table-bordered mt-2">
+  <thead>
+    <tr>
+      <th>Id</th>
+      <th>Title</th>
+      <th>Description</th>
+      <th>Category</th>
+      <th>Price</th>
+      <th>Dicount %</th>
+      <th>Rating</th>
+      <th>Stock</th>
+      <th>Tags</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for(product of productList; track product.id){
+
+    <tr>
+      <td>{{ product.id }}</td>
+      <td>{{ product.title }}</td>
+      <td>{{ product.description }}</td>
+      <td>{{ product.category }}</td>
+      <td>{{ product.price }}</td>
+      <td>{{ product.discountPercentage }}</td>
+      <td>{{ product.rating }}</td>
+      <td>{{ product.stock }}</td>
+      <td>{{ product.tags }}</td>
+    </tr>
+    }
+  </tbody>
+</table>
+<app-userform
+  user="Coding"
+  (getStudents)="handleStudentsData($event)"
+></app-userform>
+@for(student of studentData; track student){
+<h1>{{ student }}</h1>
+}
+
+<!-- <app-dashboard></app-dashboard> -->
+<router-outlet />

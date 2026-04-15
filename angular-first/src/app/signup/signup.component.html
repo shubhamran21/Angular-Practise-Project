@@ -1,0 +1,26 @@
+<h1>{{ userName() }} {{ count() }}</h1>
+<!-- <button (click)="userName.set('Johnny Gaddar')">Update Name</button> -->
+<button (click)="count.set(count() + 1)">Update Name</button>
+@if(displayHeading){
+<div style="background-color: #84ec57; padding: 10px; margin-top: 10px">
+  <h2>Heading is visible</h2>
+</div>
+}
+<hr />
+
+<h1>For loop with Contextual Variable</h1>
+<!-- // $last, $first, $even, $odd, $index, $count -->
+@for(user of users; track user){ @if($even){
+<h2 style="color: blueviolet">
+  This is our {{ $index }} user and name is : {{ user }}
+</h2>
+}@if($odd){
+<h2 style="color: #84ec57">c
+  This is our {{ $index }} user and name is : {{ user }}
+</h2>
+
+}
+<!-- {{ $count }} -->
+} @empty {
+<h2 style="color: red">No users found</h2>
+}

@@ -1,0 +1,23 @@
+<h1>Dashboard</h1>
+<ul>
+  <li>
+    <a routerLinkActive="active" routerLink="/">Home</a>
+  </li>
+  <li><a routerLinkActive="active" routerLink="/login">Login</a></li>
+  <li><a routerLinkActive="active" routerLink="/signup">Signup</a></li>
+  <li><a routerLinkActive="active" routerLink="/todo">Todo</a></li>
+  <li><a routerLinkActive="active" routerLink="/directives">Directives</a></li>
+  <li><a routerLink="/user">User</a></li>
+</ul>
+<ul>
+  @for(user of userData; track user.id){
+  <li>
+    <a
+      routerLink="user/{{ user.id }}/{{ user.name }}/{{ user.age }}/{{
+        user.email
+      }}/{{ user.address }}"
+      >{{ user.name }}</a
+    >
+  </li>
+  }
+</ul>

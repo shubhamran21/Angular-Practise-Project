@@ -1,0 +1,90 @@
+<div class="container d-flex justify-content-center vh-50">
+  <div class="card shadow p-4 w-50 bg-light">
+    <h2 class="text-center mb-4">User Form</h2>
+    <img
+      class="mx-auto d-block rounded-circle"
+      src="https://i.pinimg.com/474x/76/4d/59/764d59d32f61f0f91dec8c442ab052c5.jpg"
+      alt="image"
+      height="90px"
+      width="85px"
+    />
+    <button (click)="loadData()">get Data</button>
+    {{ user }}
+    <button (click)="getStudents.emit(this.studentArray)">
+      Get Students Name
+    </button>
+
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()">
+      <div class="row justify-content-center">
+        <!-- User Name Field -->
+        <div class="mb-3 col-md- 12">
+          <label class="form-label">User Name:</label>
+          <input
+            type="text"
+            class="form-control border-secondary"
+            formControlName="userName"
+          />
+          <div
+            *ngIf="userNameControl?.invalid && userNameControl?.touched"
+            class="text-danger mt-1"
+          >
+            User Name is required.
+          </div>
+        </div>
+
+        <!-- Email Field -->
+        <div class="mb-3 col-md-12">
+          <label class="form-label">Email:</label>
+          <input
+            type="email"
+            class="form-control border-secondary"
+            formControlName="email"
+          />
+          <div
+            *ngIf="emailControl?.invalid && emailControl?.touched"
+            class="text-danger mt-1"
+          >
+            <span *ngIf="emailControl?.errors?.['required']"
+              >Email is required.</span
+            >
+
+            <span *ngIf="emailControl?.errors?.['pattern']"
+              >Enter a valid email</span
+            >
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="mb-3 col-md-12">
+          <label class="form-label">Password:</label>
+          <input
+            type="password"
+            class="form-control border-secondary"
+            formControlName="password"
+          />
+          <div
+            *ngIf="passwordControl?.invalid && passwordControl?.touched"
+            class="text-danger mt-1"
+          >
+            <span *ngIf="passwordControl?.errors?.['required']"
+              >Password is required.</span
+            >
+            <span *ngIf="passwordControl?.errors?.['minlength']"
+              >Password must be at least 6 characters.</span
+            >
+            <span *ngIf="passwordControl?.errors?.['maxlength']"
+              >Password cannot be more than 12 characters.</span
+            >
+          </div>
+        </div>
+
+        <!-- Submit Button (Always Enabled) -->
+        <div class="col-md-12">
+          <button type="submit" class="btn btn-primary float-end">
+            Submit
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

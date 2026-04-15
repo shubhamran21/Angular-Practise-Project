@@ -1,0 +1,28 @@
+<p>login Page</p>
+
+<!-- ----- PASSING DATA ----- 1st way using anchor tag-->
+<!-- <a [routerLink]="['profile', { name: 'John' }]">Profile</a> -->
+
+<!-- ----- second way using button tag-->
+<button (click)="gotoProfile()">Profile</button>
+<!-- ----- end ----- -->
+
+<h1>User Name is : {{ displayName }}</h1>
+<input
+  type="text"
+  value="{{ name }}"
+  (click)="getName($event)"
+  (input)="getName($event)"
+/>
+<br /><br />
+<button (click)="showName()">Show Name</button>
+<button (click)="setName()">Set Name</button>
+<br /><br />
+<hr />
+
+<h1>email is : {{ email }}</h1>
+<br />
+<input type="text" placeholder="enter Email" #emailField />
+<button (click)="getEmail(emailField.value)">Get Email</button>
+<button (click)="setEmail()">Set Email</button>
+<hr />

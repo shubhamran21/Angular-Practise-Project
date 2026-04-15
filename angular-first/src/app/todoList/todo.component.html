@@ -1,0 +1,27 @@
+<div>
+  <h2>Todo List</h2>
+  <input type="text" [(ngModel)]="task" placeholder="Enter Task" />
+  <button class="btn btn-success" (click)="addTask()">Add Task</button>
+
+  <table
+    border="3"
+    style="margin: 10px 0px 10px 10px; width: 25%"
+    cellspacing="0"
+  >
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Task</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for(tasks of taskList; track tasks.id){
+      <tr>
+        <td>{{ tasks.id }}</td>
+        <td>{{ tasks.task }}</td>
+        <td><button (click)="deleteTask(tasks.id)">Delete</button></td>
+      </tr>
+      }
+    </tbody>
+  </table>
+</div>

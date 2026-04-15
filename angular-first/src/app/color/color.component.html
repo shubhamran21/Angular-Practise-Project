@@ -1,0 +1,41 @@
+@if(DisplayDiv){
+<div
+  style="height: 100px; width: 100px; background-color: rgb(216, 216, 70)"
+></div>
+}
+
+<button (click)="toggle()">Toggle Div</button>
+
+<h1>Select Color</h1>
+<button (click)="handleColor(1)">cyan</button>
+<button (click)="handleColor(2)">green</button>
+<button (click)="handleColor(3)">orange</button>
+<button (click)="handleColor(4)">blue</button>
+<button (click)="handleColor(0)">other</button>
+<input
+  type="text"
+  (input)="inputColorHandler($event)"
+  placeholder="Eneter Color Number"
+/>
+@if(n == 1){
+
+<div style="width: 100px; height: 100px; background-color: cyan"></div>
+} @else if(n == 2){
+<div
+  style="width: 100px; height: 100px; background-color: rgb(148, 236, 154)"
+></div>
+
+} @else if(n == 3){
+
+<div
+  style="width: 100px; height: 100px; background-color: rgb(253, 157, 113)"
+></div>
+} @else if(n == 4){
+
+<div
+  style="width: 100px; height: 100px; background-color: rgb(75, 84, 247)"
+></div>
+} @else{
+<div style="width: 100px; height: 100px; background-color: black"></div>
+
+}
